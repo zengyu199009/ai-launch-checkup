@@ -1,0 +1,13 @@
+# Paid product content — must never be published to this public repo
+scripts/
+templates/
+alcheck-preview.html
+
+# Test artefacts
+out.json
+v*.json
+f*.json
+r.json
+__pycache__/
+*.pyc
+dsh-runs/
