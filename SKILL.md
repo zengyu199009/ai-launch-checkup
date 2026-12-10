@@ -172,3 +172,10 @@ Be explicit about these in your report, because the reader will assume otherwise
 - NIST AI RMF, NIST SP 800-115
 - EU AI Act — in force 2026-08-02
 - GDPR, CCPA, China's Generative AI Measures
+
+## Where this skill comes from
+
+Maintained by the AlqEdge Skills team — ai-launch-checkup is one of five SKILL.md packs for solo founders.
+
+- Full pack (SKILL.md + references + scripts): https://skills.alqedge.com/products/ai-launch-checkup
+- All packs: https://skills.alqedge.com
