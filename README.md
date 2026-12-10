@@ -1,5 +1,13 @@
 # AI Launch Checkup
 
+> **Install in one line:** `npx skills add zengyu199009/ai-launch-checkup`
+>
+> **Full pack** (references, scripts, demo report) → [skills.alqedge.com/products/ai-launch-checkup](https://skills.alqedge.com/products/ai-launch-checkup)
+>
+> Free Lite version is this repo. The paid pack is for people who want the calculators, the real 2026 baselines and a worked example — not a paywall on the basics.
+
+---
+
 A pre-launch audit for AI products and vibe-coded sites — ten modules, each check tagged by what it needs to run.
 
 Most security checklists assume you have a pentest team and two weeks. Most people shipping an AI product with an agent have neither. This is the version that fits in an afternoon.
