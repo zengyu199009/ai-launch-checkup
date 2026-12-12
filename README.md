@@ -8,14 +8,14 @@ An agent skill for Claude Code, Claude Desktop, and any assistant that reads `SK
   <img alt="license" src="https://img.shields.io/badge/license-MIT-green">
   <img alt="modules" src="https://img.shields.io/badge/modules-10-blue">
   <img alt="checks" src="https://img.shields.io/badge/checks-28-lightgrey">
-  <img alt="price" src="https://img.shields.io/badge/price-free-brightgreen">
+  <img alt="tiers" src="https://img.shields.io/badge/tiers-3_%2430--%24150-blueviolet">
 </p>
 
 ```
 npx skills add zengyu199009/ai-launch-checkup
 ```
 
-Free and MIT. No scripts, no API keys — it is a single `SKILL.md` instruction set, and your agent runs the checks with tools it already has.
+This repo is the free edition: **28 of the 68 checks**, MIT licensed, no scripts, no API keys. The other 40 checks need a test account or repo access, and come with the fix library in the paid tiers below.
 
 ---
 
@@ -70,6 +70,19 @@ It works through the modules in order, skipping the ones you cannot support, and
 
 ---
 
+## Free vs paid
+
+| | **Free (this repo)** | **Self-serve $29** | **Complete $49** | **Done for you $149** |
+|---|---|---|---|---|
+| Checks included | 28 (public-scan only) | 68 | 68 | 68 |
+| Scanner scripts | — | ✅ | ✅ | ✅ |
+| Fix library per finding | — | — | ✅ | ✅ |
+| Toolchain map + competitor price bands | — | — | ✅ | ✅ |
+| 30-day retest checklist | — | — | ✅ | ✅ |
+| Who runs it | You | You | You | Us — report within 24h, free retest |
+
+**[Buy a tier →](https://skills.alqedge.com/products/ai-launch-checkup/)** · Not ready to pay? The 28 free checks are the ones you can run today with no access at all.
+
 ## Common questions
 
 **Is this a replacement for a professional pentest?**
@@ -90,6 +103,6 @@ Because the checks are not secret — `gitleaks`, `nuclei`, `promptmap` and the 
 
 Star it so the next person shipping an agent-built product finds it before launch day.
 
-**[⭐ Star this repo](https://github.com/zengyu199009/ai-launch-checkup)** · [More skills](https://skills.alqedge.com/)
+**[⭐ Star this repo](https://github.com/zengyu199009/ai-launch-checkup)** · [Paid tiers](https://skills.alqedge.com/products/ai-launch-checkup/) · [More skills](https://skills.alqedge.com/)
 
 MIT licensed. Built by one person, [@zengyu199009](https://github.com/zengyu199009).
