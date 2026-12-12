@@ -1,93 +1,95 @@
 # AI Launch Checkup
 
-> **Install in one line:** `npx skills add zengyu199009/ai-launch-checkup`
->
-> **Full pack** (references, scripts, demo report) → [skills.alqedge.com/products/ai-launch-checkup](https://skills.alqedge.com/products/ai-launch-checkup)
->
-> Free Lite version is this repo. The paid pack is for people who want the calculators, the real 2026 baselines and a worked example — not a paywall on the basics.
+**A pre-launch security audit you can actually finish — 28 checks across 10 modules, and every check tells you what it needs before you try it.**
 
----
+An agent skill for Claude Code, Claude Desktop, and any assistant that reads `SKILL.md`. Point it at your product before launch, get a list of findings you can act on the same afternoon.
 
-A pre-launch audit for AI products and vibe-coded sites — ten modules, each check tagged by what it needs to run.
-
-Most security checklists assume you have a pentest team and two weeks. Most people shipping an AI product with an agent have neither. This is the version that fits in an afternoon.
-
-## What it does
-
-| Module | What gets checked |
-|---|---|
-| 1. Data leaks and secrets | Hardcoded secrets in public repos, public storage buckets, whether account deletion actually deletes |
-| 2. AI system security | Prompt injection, multi-turn jailbreak, system prompt leaking into the frontend bundle |
-| 3. Agent security | MCP tool-call escape, agent memory leakage, SKILL.md and MCP poisoning |
-| 4. Penetration testing | Attack surface, automated scanning, SAST and dependency CVEs |
-| 5. Web basics and sessions | Security headers, CORS, JWT lifecycle, does logout actually revoke the token |
-| 6. Business abuse controls | SMS OTP flooding, UGC moderation, whether rate limits exist at all |
-| 7. Compliance | EU AI Act transparency, GDPR deletion flow, terms and privacy pages |
-| 8. Performance and incident response | Load behaviour, LLM spend alarms, backup and rollback |
-| 9. NIST alignment | AI RMF mapping for enterprise vendor reviews |
-| 10. SEO and GEO readiness | robots.txt, llms.txt, sitemap, AI crawler allowlist, JSON-LD |
-
-Every check carries one of three tags, and this is the part that makes the list usable:
-
-- 🔓 **public scan** — no access needed, run it right now
-- 🔑 **test account** — needs a logged-in session
-- 🔐 **repo or credentials** — needs source or console access
-
-If you are quoting a client for a review, those tags tell you exactly what to ask them for before you start.
-
-## Why it exists
-
-Three mistakes make an otherwise careful audit wrong. All three are easy to make and hard to notice.
-
-**A 200 is not a file.** Vite, Next.js and nginx `try_files` answer unknown paths with the homepage. So `.env` returning 200 does not mean it leaked — and `robots.txt` returning 200 does not mean it exists. A robots.txt that returns HTML is a robots.txt no crawler can read, which means the whole GEO strategy is dead while every status-code checker reports it healthy.
-
-**The IP address lies.** The same server can answer completely differently on its IP and on its domain. On the IP a catch-all rule returns the homepage for everything, so `.env`, `.git/config` and `robots.txt` all look like live files. On the domain the certificate is valid and every one of those paths is a 404. Audit an IP and you write a report full of fake criticals.
-
-**`curl -k` hides certificate problems.** Run strict and relaxed, compare. Strict says `000` while `-k` says `200` means the certificate is broken. One run alone will not tell you.
-
-These are not edge cases. They are the default behaviour of a modern frontend deployment, and they are why this skill spends more words on how to read a result than on how to produce one.
-
-## What's included
+<p>
+  <img alt="license" src="https://img.shields.io/badge/license-MIT-green">
+  <img alt="modules" src="https://img.shields.io/badge/modules-10-blue">
+  <img alt="checks" src="https://img.shields.io/badge/checks-28-lightgrey">
+  <img alt="price" src="https://img.shields.io/badge/price-free-brightgreen">
+</p>
 
 ```
-SKILL.md      the methodology — 10 modules, ~30 checks in this free edition,
-              the three traps, a runnable curl scan, report structure
-LICENSE       MIT
-```
-
-## Install
-
-```bash
 npx skills add zengyu199009/ai-launch-checkup
 ```
 
-Or clone it and point your agent at `SKILL.md`:
-
-```bash
-git clone https://github.com/zengyu199009/ai-launch-checkup.git
-```
-
-Works with any agent that reads a `SKILL.md` — Claude Code, Claude Desktop, Cursor, Codex, Gemini CLI, and others.
-
-## Use it like this
-
-```
-Run a launch checkup on https://example.com — use the ai-launch-checkup skill.
-Report findings as P0/P1/P2 with the evidence for each.
-```
-
-The agent runs the public scans, sorts findings by severity, and tells you which ones need a test account before it can go further.
-
-## Scope and limits
-
-- This does not replace a signed penetration test. Some buyers want a named engineer on the report.
-- The public-scan tier cannot see behind a login. Anything in module 2, 3 or 6 that needs an account is marked 🔑 for that reason.
-- Findings are point-in-time. A clean run today says nothing about next week.
-
-## License
-
-MIT
+Free and MIT. No scripts, no API keys — it is a single `SKILL.md` instruction set, and your agent runs the checks with tools it already has.
 
 ---
 
-More skills: [skills.alqedge.com](https://skills.alqedge.com)
+## The part most checklists leave out
+
+Every check is tagged with what it needs to run:
+
+- 🔓 **public scan** — run it from outside, no access needed
+- 🔑 **test account** — needs a logged-in session, ideally two privilege levels
+- 🔐 **repo or credentials** — needs source, deployment environment, or console access
+
+This matters because most security checklists are written as if you have full access. Then you hit item 14, realise it needs an admin login and a staging database, and abandon the whole thing. Here you can filter to the 🔓 items and finish those today.
+
+Of the 28 checks: **12 can be run from outside, 7 need a test account, 9 need repo access.**
+
+---
+
+## The ten modules
+
+| # | Module | What it covers |
+|---|---|---|
+| 1 | Data leaks and secrets | Hardcoded secrets, public buckets, does deleting an account really delete the data |
+| 2 | AI system security | Prompt injection, multi-turn jailbreak, system prompt visible in your JS bundle |
+| 3 | Agent security | MCP tool-call escape, memory leakage across sessions, SKILL.md and MCP poisoning |
+| 4 | Penetration testing | Subdomain discovery, OWASP ZAP / Nuclei scans, SAST and dependency CVEs |
+| 5 | Web basics and session handling | Security headers, CORS, JWT lifetime, replaying a token after logout |
+| 6 | Business abuse controls | SMS OTP flooding, UGC moderation, API rate limits |
+| 7 | Compliance | EU AI Act transparency, GDPR/PIPL deletion flow, ToS and age gate |
+| 8 | Performance and incident response | Load behaviour, LLM spend alarms, backup and who gets woken up |
+| 9 | NIST alignment | NIST AI RMF mapping (Govern / Map / Measure / Manage) for vendor reviews |
+| 10 | SEO and GEO readiness | robots.txt, llms.txt, AI crawler allowlist, JSON-LD |
+
+---
+
+## Two traps this skill is built around
+
+These are why the audit order matters more than the checklist itself.
+
+**Never conclude anything from an IP address.** A single server can answer completely differently on its IP and on its domain. On the IP, a catch-all rule returns the homepage for every path — so `.env`, `git/config` and `robots.txt` all *look* like live files. On the domain, the same paths return 404 and the certificate is valid. Reporting "your site leaks secrets" from an IP scan is a false alarm that costs you a day. The skill forces you to resolve the real domain first.
+
+**Check the body, not just the status code.** A `robots.txt` that returns 200 with HTML in it is a fake robots file — common when a single-page app falls back to `index.html` for every path. Crawlers fail to parse it, so you effectively have no robots rules at all. Same for `llms.txt`.
+
+---
+
+## How to run it
+
+Ask your agent:
+
+> Run the ai-launch-checkup against **myproduct.com**. I have a test account at [email], and no repo access.
+
+It works through the modules in order, skipping the ones you cannot support, and reports findings grouped by what you can fix without help versus what needs a developer. If a check could not be run, it says so — an audit that silently skips items and reports "all clear" is worse than no audit.
+
+---
+
+## Common questions
+
+**Is this a replacement for a professional pentest?**
+No, and it says so. It covers the checks one person can complete before launch — the leaked bucket, the missing CSP header, the token that still works after logout. Those are the findings that actually reach production because nobody looked. A pentest goes deeper on exploitation.
+
+**Do I need to be technical?**
+You need to be able to run a command or hand it to your agent. Each finding comes with what it means and what to do, not just a severity label.
+
+**It flagged something I cannot fix. What then?**
+That is still a useful result: you now know what to tell a customer's security reviewer, or what to quote a contractor for. Finding it before launch is the point.
+
+**Why is it free?**
+Because the checks are not secret — `gitleaks`, `nuclei`, `promptmap` and the rest are public tools. What is hard is running them in the right order on the right target without drawing false conclusions. That ordering is what this repo packages.
+
+---
+
+## If it saves you a day
+
+Star it so the next person shipping an agent-built product finds it before launch day.
+
+**[⭐ Star this repo](https://github.com/zengyu199009/ai-launch-checkup)** · [More skills](https://skills.alqedge.com/)
+
+MIT licensed. Built by one person, [@zengyu199009](https://github.com/zengyu199009).
